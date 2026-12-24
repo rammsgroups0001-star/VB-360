@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
 const CONFIG = {
-  brandName: 'VB 360',
+  brandName: 'DB 360',
   tagline: 'AI & Smart Work Skills',
   leadName: 'Vishu Bharadwaj',
   parentName: 'RAMMS GROUPS',
@@ -10,7 +10,7 @@ const CONFIG = {
   email: 'info@rammsgroups.in',
   whatsappDisplay: '+91 7991245586',
   whatsappNumber: '917991245586',
-  // Razorpay payment page links ready hone par yahan paste karo:
+  // Razorpay payment links ready hone par yahan paste karo:
   razorpayLinks: {
     demo0: '',
     starter99: '',
@@ -90,10 +90,72 @@ const FAQS = [
     a: 'Saari billing aur invoicing RAMMS GROUPS (Udyam Reg: UDYAM-UP-70-0040454) ke official channels se hi hoti hai. Digital courses par 5-day (120-hour) refund window lagu hoti hai. Personal UPI ya cash payment bilkul na karein.',
   },
   {
-    q: 'VB 360 aur RAMMS GROUPS ka kya relation hai?',
-    a: 'VB 360 ek digital learning brand hai jise Vishu Bharadwaj lead karte hain, aur iska billing, compliance aur official support parent entity RAMMS GROUPS ke under manage hota hai.',
+    q: 'DB 360 aur RAMMS GROUPS ka kya relation hai?',
+    a: 'DB 360 ek digital learning brand hai jo RAMMS GROUPS ke official banner, billing aur compliance framework ke under manage hota hai.',
   },
 ];
+
+function DbLogoMark({ size = 42, uid = 'nav' }) {
+  const bgId = `dbBg-${uid}`;
+  const arcId = `dbArc-${uid}`;
+  const bId = `dbBlue-${uid}`;
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 64 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="brand-mark-svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id={bgId} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#0f2352" />
+          <stop offset="52%" stopColor="#060c1b" />
+          <stop offset="100%" stopColor="#03050a" />
+        </linearGradient>
+        <linearGradient id={arcId} x1="8" y1="54" x2="56" y2="10" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#1d4ed8" />
+          <stop offset="60%" stopColor="#60a5fa" />
+          <stop offset="100%" stopColor="#ffffff" />
+        </linearGradient>
+        <linearGradient id={bId} x1="34" y1="22" x2="47" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#93c5fd" />
+          <stop offset="100%" stopColor="#2563eb" />
+        </linearGradient>
+      </defs>
+      <rect
+        width="64"
+        height="64"
+        rx="17"
+        fill={`url(#${bgId})`}
+        stroke="rgba(147,197,253,0.45)"
+        strokeWidth="1.8"
+      />
+      <path
+        d="M55.2 25.8 A24 24 0 1 1 44 11.2"
+        stroke={`url(#${arcId})`}
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
+      <circle cx="51" cy="17.4" r="3.2" fill="#ffffff" />
+      <path
+        d="M17.5 22 L22 22 C27.8 22 29.5 26 29.5 32 C29.5 38 27.8 42 22 42 L17.5 42 Z"
+        stroke="#ffffff"
+        strokeWidth="3.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M34.5 42 L34.5 22 L40.5 22 C44.2 22 45.5 24.3 45.5 27 C45.5 29.7 43.8 31.8 40 31.8 L34.5 31.8 M40.2 31.8 C44.8 31.8 46.8 34.1 46.8 37 C46.8 40 44.8 42 40.8 42 L34.5 42"
+        stroke={`url(#${bId})`}
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 function CheckSvg() {
   return (
@@ -140,7 +202,7 @@ function ChatSvg() {
   );
 }
 
-export default function Vb360App() {
+export default function Db360App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [openFaq, setOpenFaq] = useState(0);
@@ -163,13 +225,13 @@ export default function Vb360App() {
   }, []);
 
   const buildCourseWhatsAppUrl = (course) => {
-    const text = `Hi RAMMS GROUPS / VB 360 Team, I want details for ${course.title} (${course.price}). Please share official enrollment instructions.`;
+    const text = `Hi RAMMS GROUPS / DB 360 Team, I want details for ${course.title} (${course.price}). Please share official enrollment instructions.`;
     return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
   };
 
   const buildCourseMailUrl = (course) => {
-    const subject = `VB 360 Enrollment - ${course.title} (${course.price})`;
-    const body = `Hello RAMMS GROUPS Team,\n\nI want to join ${course.title} (${course.price}) under VB 360.\nPlease share official details and next steps.\n\nName:\nCity:\nPhone:`;
+    const subject = `DB 360 Enrollment - ${course.title} (${course.price})`;
+    const body = `Hello RAMMS GROUPS Team,\n\nI want to join ${course.title} (${course.price}) under DB 360.\nPlease share official details and next steps.\n\nName:\nCity:\nPhone:`;
     return `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
@@ -203,7 +265,7 @@ export default function Vb360App() {
       return;
     }
     const text = [
-      `Hello VB 360 / RAMMS GROUPS Team,`,
+      `Hello DB 360 / RAMMS GROUPS Team,`,
       `Name: ${formData.name.trim()}`,
       formData.contact.trim() ? `Phone/City: ${formData.contact.trim()}` : null,
       `Topic: ${formData.topic}`,
@@ -223,7 +285,7 @@ export default function Vb360App() {
       setFormError('Please enter your name and message before sending.');
       return;
     }
-    const subject = `VB 360 Contact - ${formData.topic}`;
+    const subject = `DB 360 Contact - ${formData.topic}`;
     const body = [
       `Name: ${formData.name.trim()}`,
       `Phone/City: ${formData.contact.trim() || 'Not provided'}`,
@@ -236,7 +298,6 @@ export default function Vb360App() {
 
   return (
     <div className="app-shell">
-      {/* Animated Dark Blue + White Glass Backdrop */}
       <div className="bg-scene" aria-hidden="true">
         <div className="orb orb-1" />
         <div className="orb orb-2" />
@@ -247,8 +308,8 @@ export default function Vb360App() {
       {/* Liquid Glass Sticky Navbar */}
       <div className="navbar-wrap">
         <header className="navbar">
-          <a href="#top" className="brand" aria-label="VB 360 Home">
-            <span className="brand-mark">VB</span>
+          <a href="#top" className="brand" aria-label="DB 360 Home">
+            <DbLogoMark size={42} uid="nav" />
             <span className="brand-text">
               <span className="brand-title">{CONFIG.brandName}</span>
               <span className="brand-sub">{CONFIG.tagline}</span>
@@ -355,12 +416,11 @@ export default function Vb360App() {
               </div>
             </div>
 
-            {/* Right Liquid Glass Tier Overview Card */}
             <aside className="glass-stack-card" aria-label="Course Tiers Summary">
               <div className="stack-head">
                 <span>
                   <span className="stack-dot" />
-                  VB 360 Learning Path
+                  DB 360 Learning Path
                 </span>
                 <span>Led by {CONFIG.leadName}</span>
               </div>
@@ -418,7 +478,6 @@ export default function Vb360App() {
               </p>
             </div>
 
-            {/* ₹0 Free Demo Glass Strip */}
             <div className="demo-banner">
               <div className="demo-copy">
                 <span className="demo-tag">₹0 • Free Demo Course</span>
@@ -434,7 +493,6 @@ export default function Vb360App() {
               </button>
             </div>
 
-            {/* Paid Courses Grid */}
             <div className="courses-grid">
               {COURSES.map((course) => (
                 <article
@@ -497,7 +555,7 @@ export default function Vb360App() {
         <section className="section" id="about">
           <div className="container">
             <div className="section-head">
-              <span className="section-label">About VB 360</span>
+              <span className="section-label">About DB 360</span>
               <h2>Trusted Parent Backing &amp; Free Awareness</h2>
               <p>
                 {CONFIG.brandName} ko {CONFIG.leadName} dwara lead kiya jata hai,
@@ -585,7 +643,7 @@ export default function Vb360App() {
                     <strong>{CONFIG.whatsappDisplay}</strong>
                   </div>
                   <a
-                    href={`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent('Hi VB 360 / RAMMS GROUPS Team, I have a query about your AI courses.')}`}
+                    href={`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent('Hi DB 360 / RAMMS GROUPS Team, I have a query about your AI courses.')}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="copy-btn"
@@ -612,7 +670,7 @@ export default function Vb360App() {
                 <div className="contact-item">
                   <div>
                     <small>Brand Lead</small>
-                    <strong>{CONFIG.leadName} • VB 360</strong>
+                    <strong>{CONFIG.leadName} • DB 360</strong>
                   </div>
                 </div>
               </div>
@@ -629,9 +687,9 @@ export default function Vb360App() {
 
                 <div className="form-row">
                   <div className="form-group">
-                    <label htmlFor="vb-name">Your Name *</label>
+                    <label htmlFor="db-name">Your Name *</label>
                     <input
-                      id="vb-name"
+                      id="db-name"
                       name="name"
                       type="text"
                       placeholder="e.g. Rahul Kumar"
@@ -640,9 +698,9 @@ export default function Vb360App() {
                     />
                   </div>
                   <div className="form-group">
-                    <label htmlFor="vb-contact">Phone / City</label>
+                    <label htmlFor="db-contact">Phone / City</label>
                     <input
-                      id="vb-contact"
+                      id="db-contact"
                       name="contact"
                       type="text"
                       placeholder="e.g. 98XXXXXX12 / Patna"
@@ -653,9 +711,9 @@ export default function Vb360App() {
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="vb-topic">Select Topic</label>
+                  <label htmlFor="db-topic">Select Topic</label>
                   <select
-                    id="vb-topic"
+                    id="db-topic"
                     name="topic"
                     value={formData.topic}
                     onChange={handleFormChange}
@@ -668,9 +726,9 @@ export default function Vb360App() {
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="vb-message">Your Message *</label>
+                  <label htmlFor="db-message">Your Message *</label>
                   <textarea
-                    id="vb-message"
+                    id="db-message"
                     name="message"
                     placeholder="Apna sawal ya jis course ke baare mein jaanna hai woh likhein..."
                     value={formData.message}
@@ -737,9 +795,12 @@ export default function Vb360App() {
         <div className="container">
           <div className="footer-grid">
             <div>
-              <h4>
-                {CONFIG.brandName} — {CONFIG.tagline}
-              </h4>
+              <div className="footer-brand-row">
+                <DbLogoMark size={38} uid="foot" />
+                <h4>
+                  {CONFIG.brandName} — {CONFIG.tagline}
+                </h4>
+              </div>
               <p>
                 Led by {CONFIG.leadName}. Official digital learning brand under{' '}
                 <strong>{CONFIG.parentName}</strong> (Udyam Reg: {CONFIG.udyamNo}).
@@ -794,26 +855,24 @@ export default function Vb360App() {
 
           <div className="footer-bottom">
             <p>
-              <strong>Independent Educational Disclaimer:</strong> VB 360 is an
+              <strong>Independent Educational Disclaimer:</strong> DB 360 is an
               independent learning brand under RAMMS GROUPS. It is not affiliated
               with, sponsored, or endorsed by OpenAI (ChatGPT), Canva, Google
               (Gemini), or Anthropic (Claude).
             </p>
             <p>
-              © {new Date().getFullYear()} VB 360 • Powered by RAMMS GROUPS. All
+              © {new Date().getFullYear()} DB 360 • Powered by RAMMS GROUPS. All
               rights reserved.
             </p>
           </div>
         </div>
       </footer>
 
-      {/* Floating Quick Contact Button */}
       <a href="#contact" className="floating-contact" aria-label="Contact Us">
         <ChatSvg />
         <span>Contact Us</span>
       </a>
 
-      {/* Enrollment Modal */}
       {selectedCourse && (
         <div
           className="modal-backdrop"
