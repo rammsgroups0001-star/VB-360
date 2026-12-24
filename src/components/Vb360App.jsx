@@ -95,10 +95,7 @@ const FAQS = [
   },
 ];
 
-function DbLogoMark({ size = 42, uid = 'nav' }) {
-  const bgId = `dbBg-${uid}`;
-  const arcId = `dbArc-${uid}`;
-  const bId = `dbBlue-${uid}`;
+function DbLogoMark({ size = 40 }) {
   return (
     <svg
       width={size}
@@ -109,33 +106,10 @@ function DbLogoMark({ size = 42, uid = 'nav' }) {
       className="brand-mark-svg"
       aria-hidden="true"
     >
-      <defs>
-        <linearGradient id={bgId} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#0f2352" />
-          <stop offset="52%" stopColor="#060c1b" />
-          <stop offset="100%" stopColor="#03050a" />
-        </linearGradient>
-        <linearGradient id={arcId} x1="8" y1="54" x2="56" y2="10" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#1d4ed8" />
-          <stop offset="60%" stopColor="#60a5fa" />
-          <stop offset="100%" stopColor="#ffffff" />
-        </linearGradient>
-        <linearGradient id={bId} x1="34" y1="22" x2="47" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#93c5fd" />
-          <stop offset="100%" stopColor="#2563eb" />
-        </linearGradient>
-      </defs>
-      <rect
-        width="64"
-        height="64"
-        rx="17"
-        fill={`url(#${bgId})`}
-        stroke="rgba(147,197,253,0.45)"
-        strokeWidth="1.8"
-      />
+      <rect width="64" height="64" rx="16" fill="#0a0d14" />
       <path
         d="M55.2 25.8 A24 24 0 1 1 44 11.2"
-        stroke={`url(#${arcId})`}
+        stroke="#3b82f6"
         strokeWidth="3.2"
         strokeLinecap="round"
       />
@@ -143,13 +117,13 @@ function DbLogoMark({ size = 42, uid = 'nav' }) {
       <path
         d="M17.5 22 L22 22 C27.8 22 29.5 26 29.5 32 C29.5 38 27.8 42 22 42 L17.5 42 Z"
         stroke="#ffffff"
-        strokeWidth="3.5"
+        strokeWidth="3.6"
         strokeLinejoin="round"
       />
       <path
         d="M34.5 42 L34.5 22 L40.5 22 C44.2 22 45.5 24.3 45.5 27 C45.5 29.7 43.8 31.8 40 31.8 L34.5 31.8 M40.2 31.8 C44.8 31.8 46.8 34.1 46.8 37 C46.8 40 44.8 42 40.8 42 L34.5 42"
-        stroke={`url(#${bId})`}
-        strokeWidth="3.5"
+        stroke="#3b82f6"
+        strokeWidth="3.6"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -298,18 +272,13 @@ export default function Db360App() {
 
   return (
     <div className="app-shell">
-      <div className="bg-scene" aria-hidden="true">
-        <div className="orb orb-1" />
-        <div className="orb orb-2" />
-        <div className="orb orb-3" />
-        <div className="bg-grid" />
-      </div>
+      <div className="bg-scene" aria-hidden="true" />
 
-      {/* Liquid Glass Sticky Navbar */}
+      {/* Sticky White Frosted Glass Navbar */}
       <div className="navbar-wrap">
         <header className="navbar">
           <a href="#top" className="brand" aria-label="DB 360 Home">
-            <DbLogoMark size={42} uid="nav" />
+            <DbLogoMark size={40} />
             <span className="brand-text">
               <span className="brand-title">{CONFIG.brandName}</span>
               <span className="brand-sub">{CONFIG.tagline}</span>
@@ -328,11 +297,11 @@ export default function Db360App() {
               href={CONFIG.parentUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-glass btn-sm btn-parent"
+              className="btn btn-outline btn-sm btn-parent"
             >
               {CONFIG.parentName} ↗
             </a>
-            <a href="#contact" className="btn btn-white btn-sm btn-nav-contact">
+            <a href="#contact" className="btn btn-black btn-sm btn-nav-contact">
               Contact Us
             </a>
             <button
@@ -354,7 +323,7 @@ export default function Db360App() {
             <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
             <a
               href="#contact"
-              className="btn btn-blue btn-full"
+              className="btn btn-black btn-full"
               onClick={() => setMenuOpen(false)}
             >
               Contact Us
@@ -363,7 +332,7 @@ export default function Db360App() {
               href={CONFIG.parentUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-glass btn-full"
+              className="btn btn-outline btn-full"
             >
               Visit {CONFIG.parentName} Main Site ↗
             </a>
@@ -382,7 +351,7 @@ export default function Db360App() {
               </div>
 
               <h1 className="hero-title">
-                Master Practical <span className="text-glow">AI Tools &amp; Smart Work</span> Skills
+                Master Practical <span className="text-blue">AI Tools &amp; Smart Work</span> Skills
               </h1>
 
               <p className="hero-desc">
@@ -392,7 +361,7 @@ export default function Db360App() {
               </p>
 
               <div className="hero-cta">
-                <a href="#courses" className="btn btn-white">
+                <a href="#courses" className="btn btn-black">
                   Explore Courses
                 </a>
                 <a href="#contact" className="btn btn-blue">
@@ -402,7 +371,7 @@ export default function Db360App() {
                   href={CONFIG.parentUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-glass"
+                  className="btn btn-outline"
                 >
                   rammsgroups.in ↗
                 </a>
@@ -458,7 +427,7 @@ export default function Db360App() {
 
               <div className="stack-foot">
                 <span>Official billing via rammsgroups.in</span>
-                <a href="#courses" style={{ color: '#93c5fd', fontWeight: 700 }}>
+                <a href="#courses" style={{ color: '#1d4ed8', fontWeight: 700 }}>
                   View all →
                 </a>
               </div>
@@ -486,7 +455,7 @@ export default function Db360App() {
               </div>
               <button
                 type="button"
-                className="btn btn-white"
+                className="btn btn-black"
                 onClick={() => handleEnrollClick(DEMO_PACK)}
               >
                 Get Free Demo
@@ -532,7 +501,7 @@ export default function Db360App() {
                   <button
                     type="button"
                     className={`btn btn-full ${
-                      course.popular ? 'btn-dark' : 'btn-blue'
+                      course.popular ? 'btn-white' : 'btn-blue'
                     }`}
                     onClick={() => handleEnrollClick(course)}
                   >
@@ -748,7 +717,7 @@ export default function Db360App() {
                   </button>
                   <button
                     type="button"
-                    className="btn btn-white"
+                    className="btn btn-black"
                     onClick={sendContactEmail}
                   >
                     Send via Email
@@ -790,13 +759,13 @@ export default function Db360App() {
         </section>
       </main>
 
-      {/* Footer */}
+      {/* Clean Light Footer */}
       <footer className="footer">
         <div className="container">
           <div className="footer-grid">
             <div>
               <div className="footer-brand-row">
-                <DbLogoMark size={38} uid="foot" />
+                <DbLogoMark size={38} />
                 <h4>
                   {CONFIG.brandName} — {CONFIG.tagline}
                 </h4>
@@ -902,7 +871,7 @@ export default function Db360App() {
                 </span>
               ))}
             </div>
-            <p style={{ fontSize: '0.9rem', color: '#cbd5e1' }}>
+            <p style={{ fontSize: '0.9rem', color: '#475569' }}>
               Official details aur link lene ke liye{' '}
               <strong>{CONFIG.parentName}</strong> ke verified channel se connect
               karein:
@@ -918,13 +887,13 @@ export default function Db360App() {
               </a>
               <a
                 href={buildCourseMailUrl(selectedCourse)}
-                className="btn btn-white btn-full"
+                className="btn btn-black btn-full"
               >
                 Request via Email ({CONFIG.email})
               </a>
               <a
                 href="#contact"
-                className="btn btn-glass btn-full"
+                className="btn btn-outline btn-full"
                 onClick={() => setSelectedCourse(null)}
               >
                 Open Contact Us Form
